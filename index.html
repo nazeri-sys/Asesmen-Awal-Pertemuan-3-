@@ -1,0 +1,425 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Asesmen Awal Pertemuan 3 - Perkalian Bilangan Bulat</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .fade-in {
+            animation: fadeIn 0.4s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col justify-between">
+
+    <!-- Header / Banner -->
+    <header class="bg-gradient-to-r from-teal-700 via-teal-600 to-emerald-600 text-white shadow-md">
+        <div class="max-w-4xl mx-auto px-4 py-6 sm:px-6 lg:px-8">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                <div>
+                    <span class="inline-block bg-white/20 text-white text-xs font-semibold px-3 py-1 rounded-full mb-2 backdrop-blur-sm">
+                        Matematika SMP Kelas VII • Fase D
+                    </span>
+                    <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">
+                        Asesmen Diagnostik Awal — Pertemuan 3
+                    </h1>
+                    <p class="text-teal-100 text-sm sm:text-base mt-1">
+                        Menguji Materi Prasyarat Pertemuan 1 & 2 (Perbandingan & Pola Aturan Tanda Perkalian)
+                    </p>
+                </div>
+                <div class="bg-white/10 backdrop-blur-md rounded-xl p-3 text-xs sm:text-sm border border-white/20 shrink-0">
+                    <p class="font-semibold">Jumlah Soal: 5 Butir</p>
+                    <p class="text-teal-100">Waktu: ± 10 Menit</p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-4xl w-full mx-auto px-4 py-8 sm:px-6 lg:px-8 flex-grow">
+
+        <!-- Kotak Notifikasi Validasi -->
+        <div id="custom-alert" class="hidden mb-6 bg-rose-50 border-l-4 border-rose-500 text-rose-800 p-4 rounded-r-xl shadow-sm flex items-center justify-between">
+            <span id="custom-alert-text" class="text-sm font-medium"></span>
+            <button onclick="hideAlert()" class="text-rose-500 hover:text-rose-700 font-bold text-lg leading-none">&times;</button>
+        </div>
+
+        <!-- Tahap 1: Form Identitas -->
+        <section id="intro-section" class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8 fade-in">
+            <div class="border-b border-slate-100 pb-4 mb-6">
+                <h2 class="text-xl font-bold text-slate-800">Identitas Siswa — Pertemuan 3</h2>
+                <p class="text-slate-600 text-sm mt-1">
+                    Asesmen ini terdiri dari <strong>5 soal pilihan ganda</strong> untuk melihat kesiapanmu sebelum memasuki materi <em>Penerapan Perkalian Bilangan Bulat dalam Masalah Sehari-hari</em>.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
+                <div>
+                    <label for="student-name" class="block text-sm font-semibold text-slate-700 mb-1">Nama Lengkap Siswa <span class="text-rose-500">*</span></label>
+                    <input type="text" id="student-name" placeholder="Contoh: Siti Aminah" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-teal-500 focus:border-teal-500 outline-none transition">
+                </div>
+                <div>
+                    <label for="student-class" class="block text-sm font-semibold text-slate-700 mb-1">Kelas <span class="text-rose-500">*</span></label>
+                    <input type="text" id="student-class" placeholder="Contoh: VII-A" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-teal-500 focus:border-teal-500 outline-none transition">
+                </div>
+            </div>
+
+            <div class="bg-teal-50 rounded-xl p-4 mb-6 border border-teal-100">
+                <h3 class="text-sm font-bold text-teal-900 mb-1">💡 Pengingat Materi Pertemuan 2:</h3>
+                <ul class="text-xs sm:text-sm text-teal-800 space-y-1 list-disc list-inside">
+                    <li>Perkalian dua bilangan bertanda <strong>sama</strong> menghasilkan bilangan <strong>positif (+)</strong>.</li>
+                    <li>Perkalian dua bilangan bertanda <strong>berbeda</strong> menghasilkan bilangan <strong>negatif (−)</strong>.</li>
+                </ul>
+            </div>
+
+            <button onclick="startQuiz()" class="w-full sm:w-auto bg-teal-600 hover:bg-teal-700 text-white font-semibold px-8 py-3 rounded-xl shadow-md hover:shadow-lg transition transform active:scale-95">
+                Mulai Mengerjakan Soal Pertemuan 3 →
+            </button>
+        </section>
+
+        <!-- Tahap 2: Daftar 5 Soal Asesmen -->
+        <section id="quiz-section" class="hidden space-y-6 fade-in">
+            <div class="flex flex-wrap items-center justify-between gap-2 bg-white px-5 py-3.5 rounded-xl border border-slate-200 shadow-sm">
+                <span class="text-sm font-medium text-slate-600">Siswa: <strong id="display-name" class="text-slate-900"></strong> (<span id="display-class"></span>)</span>
+                <span class="text-xs font-bold bg-teal-100 text-teal-700 px-3 py-1 rounded-full">Asesmen Awal Pertemuan 3 • 5 Soal</span>
+            </div>
+
+            <form id="quiz-form" class="space-y-6">
+                <div id="questions-container" class="space-y-6"></div>
+
+                <div class="pt-4 flex flex-col sm:flex-row gap-3 justify-end">
+                    <button type="button" onclick="submitQuiz()" class="w-full sm:w-auto bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-8 py-3.5 rounded-xl shadow-md hover:shadow-lg transition transform active:scale-95">
+                        Selesai & Lihat Hasil Asesmen ✓
+                    </button>
+                </div>
+            </form>
+        </section>
+
+        <!-- Tahap 3: Hasil & Rekomendasi Diferensiasi -->
+        <section id="result-section" class="hidden space-y-6 fade-in">
+            <div class="bg-white rounded-2xl shadow-md border border-slate-200 overflow-hidden">
+                <div class="bg-slate-900 text-white p-6 sm:p-8 text-center">
+                    <p class="text-sm uppercase tracking-wider text-slate-400 font-semibold">Hasil Asesmen Diagnostik Awal — Pertemuan 3</p>
+                    <h2 id="res-student-info" class="text-xl sm:text-2xl font-bold mt-1"></h2>
+                    
+                    <div class="my-6 inline-flex flex-col items-center justify-center w-32 h-32 rounded-full bg-white/10 border-4 border-emerald-400">
+                        <span id="res-score" class="text-4xl font-extrabold text-white">0</span>
+                        <span class="text-xs text-slate-300 mt-1">Skor Akhir</span>
+                    </div>
+
+                    <p id="res-correct-count" class="text-sm text-slate-300"></p>
+                </div>
+
+                <div class="p-6 sm:p-8 space-y-6">
+                    <!-- Kartu Rekomendasi Kelompok E-LKPD -->
+                    <div id="recommendation-card" class="rounded-xl p-5 border-2">
+                        <div class="flex items-start gap-3">
+                            <span id="rec-icon" class="text-2xl">🎯</span>
+                            <div>
+                                <h3 class="text-sm font-bold uppercase tracking-wide opacity-80">Rekomendasi Tingkat Kesiapan E-LKPD Pertemuan 3</h3>
+                                <p id="rec-level" class="text-xl font-extrabold mt-0.5"></p>
+                                <p id="rec-desc" class="text-sm mt-2 leading-relaxed"></p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Pembahasan Singkat Tiap Soal -->
+                    <div>
+                        <h3 class="text-lg font-bold text-slate-800 mb-3">Rincian Jawaban & Pembahasan</h3>
+                        <div id="review-container" class="space-y-3"></div>
+                    </div>
+
+                    <!-- Tombol Aksi -->
+                    <div class="pt-4 border-t border-slate-200 flex flex-col sm:flex-row gap-3 justify-between">
+                        <button onclick="copyResultForTeacher()" class="bg-teal-600 hover:bg-teal-700 text-white font-semibold px-6 py-3 rounded-xl shadow transition flex items-center justify-center gap-2">
+                            📋 Salin Hasil untuk Dikirim ke Guru
+                        </button>
+                        <button onclick="resetQuiz()" class="bg-slate-200 hover:bg-slate-300 text-slate-800 font-semibold px-6 py-3 rounded-xl transition">
+                            ↻ Kerjakan Ulang
+                        </button>
+                    </div>
+                    <p id="copy-feedback" class="hidden text-center text-sm font-semibold text-emerald-600">
+                        ✅ Teks hasil berhasil disalin! Silakan tempel (paste) di grup WhatsApp / Google Classroom.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 py-4 text-center text-xs text-slate-500">
+        <p>E-LKPD Matematika SMP Kelas VII • Asesmen Awal Pertemuan 3 • GitHub Pages Ready</p>
+    </footer>
+
+    <script>
+        // 5 Soal Prasyarat untuk Pertemuan 3 (Menguji Materi Pertemuan 1 & 2)
+        const questions = [
+            {
+                id: "p3_1",
+                tag: "Materi Pertemuan 2: Mengurutkan Bilangan Bulat",
+                context: "🥟 Konteks Luti Gendang (Kepulauan Riau)",
+                question: "Catatan selisih hasil penjualan Luti Gendang selama 5 hari adalah: −5, +3, −2, +6, 0 (dalam ribuan rupiah). Urutan bilangan bulat tersebut dari yang terkecil ke terbesar adalah ....",
+                options: [
+                    "0, −2, +3, −5, +6",
+                    "−5, −2, 0, +3, +6",
+                    "−2, −5, 0, +3, +6",
+                    "+6, +3, 0, −2, −5"
+                ],
+                correctIndex: 1,
+                explanation: "Bilangan negatif dengan angka lebih besar berada lebih ke kiri pada garis bilangan, sehingga urutannya adalah −5, −2, 0, +3, +6."
+            },
+            {
+                id: "p3_2",
+                tag: "Materi Pertemuan 2: Membandingkan Bilangan Bulat",
+                context: "🍡 Konteks Getuk (Jawa Tengah)",
+                question: "Tanda perbandingan yang tepat untuk mengisi titik-titik pada (−6) ... (−3) adalah ....",
+                options: [
+                    "> (lebih dari)",
+                    "< (kurang dari)",
+                    "= (sama dengan)",
+                    "≥ (lebih dari atau sama dengan)"
+                ],
+                correctIndex: 1,
+                explanation: "Pada garis bilangan, −6 terletak di sebelah kiri −3, sehingga −6 kurang dari −3 (−6 < −3)."
+            },
+            {
+                id: "p3_3",
+                tag: "Materi Pertemuan 2: Pola Perkalian Bilangan Bulat",
+                context: "🔢 Pola Perkalian Bertahap",
+                question: "Perhatikan pola berikut: 2 × (−3) = −6; 1 × (−3) = −3; 0 × (−3) = 0. Berdasarkan pola tersebut, hasil dari (−1) × (−3) adalah ....",
+                options: [
+                    "−3",
+                    "0",
+                    "+3",
+                    "+6"
+                ],
+                correctIndex: 2,
+                explanation: "Setiap faktor pertama berkurang 1, hasil perkalian bertambah 3 (−6, −3, 0, +3). Jadi (−1) × (−3) = +3."
+            },
+            {
+                id: "p3_4",
+                tag: "Materi Pertemuan 2: Aturan Tanda Perkalian",
+                context: "🍛 Konteks Rendang (Sumatera Barat)",
+                question: "Manakah perbandingan hasil perkalian bilangan bulat di bawah ini yang bernilai BENAR?",
+                options: [
+                    "(−4) × (−2) < 4 × 2",
+                    "4 × (−3) > 4 × (+3)",
+                    "(−3) × 5 = 3 × (−5)",
+                    "(−6) × (−3) = (−6) × 3"
+                ],
+                correctIndex: 2,
+                explanation: "(−3) × 5 = −15 dan 3 × (−5) = −15, sehingga keduanya bernilai sama (=)."
+            },
+            {
+                id: "p3_5",
+                tag: "Kesiapan Awal Pertemuan 3: Interpretasi Hasil",
+                context: "📊 Makna Hasil Perubahan Harian",
+                question: "Sebuah usaha makanan tradisional mengalami perubahan hasil sebesar −Rp4.000 per hari selama 3 hari, sehingga modelnya 3 × (−4.000) = −12.000. Makna angka −12.000 pada hasil tersebut adalah ....",
+                options: [
+                    "Sisa uang kas pedagang di laci tinggal Rp12.000",
+                    "Total perubahan negatif (kerugian) selama 3 hari sebesar Rp12.000",
+                    "Pedagang mendapat tambahan modal sebesar Rp12.000",
+                    "Harga satu bungkus makanan adalah Rp12.000"
+                ],
+                correctIndex: 1,
+                explanation: "Hasil −12.000 menunjukkan total perubahan negatif (kerugian kumulatif) selama 3 hari, bukan saldo akhir usaha."
+            }
+        ];
+
+        let studentData = {
+            name: "",
+            className: "",
+            score: 0,
+            correctCount: 0,
+            level: ""
+        };
+
+        function showAlert(message) {
+            const alertBox = document.getElementById('custom-alert');
+            const alertText = document.getElementById('custom-alert-text');
+            alertText.textContent = message;
+            alertBox.classList.remove('hidden');
+            alertBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        function hideAlert() {
+            document.getElementById('custom-alert').classList.add('hidden');
+        }
+
+        function startQuiz() {
+            const nameInput = document.getElementById('student-name').value.trim();
+            const classInput = document.getElementById('student-class').value.trim();
+
+            if (!nameInput || !classInput) {
+                showAlert("Silakan isi Nama Lengkap dan Kelas terlebih dahulu sebelum memulai!");
+                return;
+            }
+
+            hideAlert();
+            studentData.name = nameInput;
+            studentData.className = classInput;
+
+            document.getElementById('display-name').textContent = nameInput;
+            document.getElementById('display-class').textContent = classInput;
+
+            renderQuestions();
+
+            document.getElementById('intro-section').classList.add('hidden');
+            document.getElementById('quiz-section').classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function renderQuestions() {
+            const container = document.getElementById('questions-container');
+            container.innerHTML = "";
+            const optionLetters = ['A', 'B', 'C', 'D'];
+
+            questions.forEach((q, idx) => {
+                let optionsHTML = "";
+                q.options.forEach((opt, optIdx) => {
+                    optionsHTML += `
+                        <label class="flex items-start p-3.5 rounded-xl border border-slate-200 hover:bg-teal-50/60 hover:border-teal-300 cursor-pointer transition gap-3">
+                            <input type="radio" name="question_${q.id}" value="${optIdx}" class="mt-1 w-4 h-4 text-teal-600 focus:ring-teal-500">
+                            <span class="text-sm sm:text-base text-slate-700">
+                                <strong class="font-semibold text-slate-900 mr-1">${optionLetters[optIdx]}.</strong> ${opt}
+                            </span>
+                        </label>
+                    `;
+                });
+
+                container.innerHTML += `
+                    <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                            <span class="text-xs font-bold uppercase tracking-wider text-teal-700 bg-teal-50 px-3 py-1 rounded-full">
+                                Soal ${idx + 1} dari 5 • ${q.tag}
+                            </span>
+                            <span class="text-xs font-medium text-slate-500">${q.context}</span>
+                        </div>
+                        <p class="text-slate-800 font-medium text-base sm:text-lg mb-4 leading-relaxed">${q.question}</p>
+                        <div class="space-y-2.5">${optionsHTML}</div>
+                    </div>
+                `;
+            });
+        }
+
+        function submitQuiz() {
+            let userAnswers = [];
+            for (let i = 0; i < questions.length; i++) {
+                const selected = document.querySelector(`input[name="question_${questions[i].id}"]:checked`);
+                if (!selected) {
+                    showAlert(`Nomor ${i + 1} belum dijawab. Pastikan semua 5 soal telah diisi!`);
+                    return;
+                }
+                userAnswers.push(parseInt(selected.value));
+            }
+
+            hideAlert();
+            let correctCount = 0;
+            const reviewContainer = document.getElementById('review-container');
+            reviewContainer.innerHTML = "";
+            const optionLetters = ['A', 'B', 'C', 'D'];
+
+            questions.forEach((q, idx) => {
+                const isCorrect = userAnswers[idx] === q.correctIndex;
+                if (isCorrect) correctCount++;
+
+                const statusBadge = isCorrect 
+                    ? `<span class="text-xs font-bold bg-emerald-100 text-emerald-800 px-2.5 py-0.5 rounded-full">✓ Benar</span>`
+                    : `<span class="text-xs font-bold bg-rose-100 text-rose-800 px-2.5 py-0.5 rounded-full">✗ Kurang Tepat</span>`;
+
+                reviewContainer.innerHTML += `
+                    <div class="p-4 rounded-xl border ${isCorrect ? 'border-emerald-200 bg-emerald-50/40' : 'border-rose-200 bg-rose-50/40'}">
+                        <div class="flex items-center justify-between mb-1">
+                            <span class="font-bold text-sm text-slate-800">Soal ${idx + 1}</span>
+                            ${statusBadge}
+                        </div>
+                        <p class="text-xs text-slate-600 mb-1">
+                            Jawabanmu: <strong>${optionLetters[userAnswers[idx]]}. ${q.options[userAnswers[idx]]}</strong>
+                            ${!isCorrect ? `<br>Kunci Jawaban: <strong class="text-emerald-700">${optionLetters[q.correctIndex]}. ${q.options[q.correctIndex]}</strong>` : ''}
+                        </p>
+                        <p class="text-xs text-slate-700 mt-2 bg-white p-2.5 rounded-lg border border-slate-200/80">
+                            <strong>Pembahasan:</strong> ${q.explanation}
+                        </p>
+                    </div>
+                `;
+            });
+
+            const finalScore = correctCount * 20;
+            studentData.score = finalScore;
+            studentData.correctCount = correctCount;
+
+            const recCard = document.getElementById('recommendation-card');
+            const recLevel = document.getElementById('rec-level');
+            const recDesc = document.getElementById('rec-desc');
+            const recIcon = document.getElementById('rec-icon');
+
+            if (correctCount <= 2) {
+                studentData.level = "TINGKAT RENDAH (Dukungan Tinggi)";
+                recCard.className = "rounded-xl p-5 border-2 border-amber-300 bg-amber-50 text-amber-950";
+                recIcon.textContent = "🌱";
+                recLevel.textContent = "Kelompok Tingkat Rendah — Pertemuan 3";
+                recDesc.textContent = "Pada Pertemuan 3, kamu akan dibimbing langkah demi langkah menuliskan 'Diketahui, Ditanya, dan Model Perkalian' pada masalah kontekstual sehari-hari.";
+            } else if (correctCount <= 4) {
+                studentData.level = "TINGKAT SEDANG (Dukungan Sedang)";
+                recCard.className = "rounded-xl p-5 border-2 border-blue-300 bg-blue-50 text-blue-950";
+                recIcon.textContent = "🚀";
+                recLevel.textContent = "Kelompok Tingkat Sedang — Pertemuan 3";
+                recDesc.textContent = "Pada Pertemuan 3, kamu akan mengerjakan E-LKPD penerapan masalah usaha harian dan membandingkan perubahan untung serta rugi.";
+            } else {
+                studentData.level = "TINGKAT TINGGI (Tantangan Lebih)";
+                recCard.className = "rounded-xl p-5 border-2 border-emerald-300 bg-emerald-50 text-emerald-950";
+                recIcon.textContent = "🏆";
+                recLevel.textContent = "Kelompok Tingkat Tinggi — Pertemuan 3";
+                recDesc.textContent = "Pada Pertemuan 3, kamu siap mengevaluasi kesalahan perhitungan perkalian bilangan bulat serta merancang soal cerita kontekstual buatanmu sendiri.";
+            }
+
+            document.getElementById('res-student-info').textContent = `${studentData.name} (${studentData.className})`;
+            document.getElementById('res-score').textContent = finalScore;
+            document.getElementById('res-correct-count').textContent = `Menjawab benar ${correctCount} dari 5 soal`;
+
+            document.getElementById('quiz-section').classList.add('hidden');
+            document.getElementById('result-section').classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function copyResultForTeacher() {
+            const summaryText = `*HASIL ASESMEN AWAL PERTEMUAN 3*\n` +
+                                `Nama: ${studentData.name}\n` +
+                                `Kelas: ${studentData.className}\n` +
+                                `Skor: ${studentData.score}/100 (Benar ${studentData.correctCount}/5)\n` +
+                                `Rekomendasi E-LKPD: ${studentData.level}`;
+
+            const tempTextarea = document.createElement("textarea");
+            tempTextarea.value = summaryText;
+            document.body.appendChild(tempTextarea);
+            tempTextarea.select();
+            document.execCommand("copy");
+            document.body.removeChild(tempTextarea);
+
+            const feedback = document.getElementById('copy-feedback');
+            feedback.classList.remove('hidden');
+            setTimeout(() => feedback.classList.add('hidden'), 4000);
+        }
+
+        function resetQuiz() {
+            document.getElementById('quiz-form').reset();
+            document.getElementById('result-section').classList.add('hidden');
+            document.getElementById('intro-section').classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
